@@ -284,3 +284,108 @@ footer {
     color:#444;
   }
 }
+
+/* Header sidebar nav wrapper: allow vertical scroll when content overflows */
+header {
+  width: 270px;
+  float: left;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header .sidebar-nav-wrapper {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: initial;
+  gap: 40px;
+}
+
+header .sidebar-nav {
+  overflow-y: auto;
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+@media print, screen and (max-width: 960px) {
+  header .sidebar-nav-wrapper {
+    overflow-y: initial;
+    overflow-x: auto;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+}
+
+@media print, screen and (max-width: 960px) {
+  .sidebar-nav {
+    overflow-y: initial;
+    overflow-x: auto;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    padding: 0 0 10px 0;
+  }
+}
+
+@media print, screen and (max-width: 960px) {
+  header p {
+    padding: 0 320px 0 0;
+  }
+}
+
+@media print, screen and (max-width: 720px) {
+  header p {
+    padding: 0 0 0 0;
+  }
+}
+
+@media print, screen and (max-width: 960px) {
+  header ul.sidebar-nav {
+    list-style: none;
+    position: initial;
+  }
+}
+
+header .sidebar-nav li {
+  margin: 0.4rem 0;
+}
+
+header .sidebar-nav li a {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #0366d6;
+  text-decoration: none;
+  display: block;
+  padding: 0.2rem 0;
+}
+
+header .sidebar-nav li a:hover {
+  text-decoration: underline;
+}
+
+/* Hide the cross-reference augmentation links used to opt-in extra
+   sidebar sections. They are parsed by JavaScript but never shown. */
+.minimal-sidebar-link {
+  display: none;
+}
+
+/* Footer: do not stick to bottom; flow naturally after content */
+footer {
+  position: static;
+  width: 270px;
+  float: left;
+  clear: both;
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  header, section, footer {
+    float: none;
+    position: static;
+    width: auto;
+  }
+}
+

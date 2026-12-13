@@ -23,6 +23,11 @@
 
         <p>{{ site.description | default: site.github.project_tagline }}</p>
 
+        <div class="sidebar-nav-wrapper">
+          <ul class="sidebar-nav"></ul>
+          <div class="sidebar-nav-pad"></div>
+        </div>
+
         {% if site.github.is_project_page %}
         <p class="view"><a href="{{ site.github.repository_url }}">View the Project on GitHub <small>{{ site.github.repository_nwo }}</small></a></p>
         {% endif %}
@@ -52,5 +57,6 @@
       </footer>
     </div>
     <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
+    {% include sidebar.html %}
   </body>
 </html>

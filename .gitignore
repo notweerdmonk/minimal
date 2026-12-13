@@ -3,3 +3,10 @@ _site
 Gemfile.lock
 *.gem
 .jekyll-cache
+
+.bundle/
+vendor/
+
+package.json
+package-lock.json
+node_modules/

@@ -97,6 +97,28 @@ See the [open issues](https://github.com/pages-themes/minimal/issues) for a list
 
 The Minimal theme is intended to make it quick and easy for GitHub Pages users to create their first (or 100th) website. The theme should meet the vast majority of users' needs out of the box, erring on the side of simplicity rather than flexibility, and provide users the opportunity to opt-in to additional complexity if they have specific needs or wish to further customize their experience (such as adding custom CSS or modifying the default layout). It should also look great, but that goes without saying.
 
+## Sidebar Navigation
+
+The Minimal theme includes an optional sidebar navigation feature that displays page headings in the left header column.
+
+### Usage
+
+Add links of the form `[minimal-sidebar](#anchor-id)` inside any heading to opt-in that section to the sidebar navigation:
+
+```markdown
+## My Section [minimal-sidebar](#my-section)
+
+Content goes here...
+```
+
+### How It Works
+
+1. **Heading Scanning:** The script scans all headings (`h1`–`h6`) within `<section>` content.
+2. **Heading Precedence:** The first heading level that contains elements is used for sidebar links.
+3. **Cross-Reference:** Headings containing `[minimal-sidebar](#anchor-id)` links are added to the sidebar, allowing you to promote specific sections regardless of heading level.
+4. **Automatic IDs:** Headings without an `id` attribute are assigned one based on their text content.
+
+
 ## Contributing
 
 Interested in contributing to Minimal? We'd love your help. Minimal is an open source project, built one contribution at a time by users like you. See [the CONTRIBUTING file](docs/CONTRIBUTING.md) for instructions on how to contribute.
