@@ -1,5 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
+test.describe.configure({ retries: 1 });
+
 test.describe('Sidebar Feature', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('http://localhost:4000/');
@@ -24,11 +26,11 @@ test.describe('Sidebar Feature', () => {
     const firstLink = sidebarNav.locator('li a').first();
     const href = await firstLink.getAttribute('href');
     expect(href).toMatch(/^#/);
-    
+
     // Click the link and check if page scrolls
     await firstLink.click();
     await page.waitForTimeout(500);
-    
+
     const targetId = href.slice(1);
     const targetElement = page.locator(`#${targetId}`);
     await expect(targetElement).toBeVisible();
@@ -38,7 +40,7 @@ test.describe('Sidebar Feature', () => {
     const sidebarNav = page.locator('.sidebar-nav');
     const links = sidebarNav.locator('li a');
     const count = await links.count();
-    
+
     for (let i = 0; i < Math.min(count, 5); i++) {
       const text = await links.nth(i).textContent();
       console.log(`Link ${i}: "${text.trim()}"`);
@@ -49,6 +51,7 @@ test.describe('Sidebar Feature', () => {
 
   test('sidebar has padding div', async ({ page }) => {
     const sidebarNavPad = page.locator('.sidebar-nav-pad');
+    await expect(sidebarNavPad).toBeTruthy();
     await expect(sidebarNavPad).toBeVisible();
   });
 

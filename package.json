@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "terser": "^5.51.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
+  },
+  "scripts": {
+    "minify:js": "terser assets/js/sidebar.js --compress --mangle --output assets/js/sidebar.min.js --comments",
+    "lint": "eslint assets/js/sidebar.js",
+    "lint:fix": "eslint assets/js/sidebar.js --fix",
+    "test": "playwright test tests/sidebar.spec.js",
+    "test:headed": "playwright test tests/sidebar.spec.js --headed",
+    "build": "npm run minify:js",
+    "precommit": "npm run test"
+  }
+}
