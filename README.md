@@ -119,6 +119,62 @@ Content goes here...
 4. **Automatic IDs:** Headings without an `id` attribute are assigned one based on their text content.
 
 
+## Development
+
+### Minification
+
+The sidebar script includes a minified version at `assets/js/sidebar.min.js`, generated with [terser](https://terser.org/) for production deployment.
+
+#### Install terser
+
+```bash
+npm install -g terser
+```
+
+#### Minify sidebar script
+
+```bash
+terser assets/js/sidebar.js --compress --mangle --output assets/js/sidebar.min.js
+```
+
+**Basic terser usage:**
+
+```
+terser [input files] [options]
+```
+
+**Common options:**
+- `--compress` — Enable compression (dead code removal, etc.)
+- `--mangle` — Rename variables to shorter names (obfuscation)
+- `--output <file>` — Write output to file (default: stdout)
+- `--comments` — Keep copyright comments
+
+**Example:**
+
+```bash
+terser assets/js/sidebar.js --compress --mangle --output assets/js/sidebar.min.js
+```
+
+This produces a minified, obfuscated version of `assets/js/sidebar.js` suitable for production deployment.
+
+### npm Scripts
+
+Convenient npm scripts are available in `package.json`:
+
+```bash
+# Minify sidebar script for production
+npm run minify:js
+
+# Run Playwright E2E tests
+npm run test
+
+# Run tests with headed browser
+npm run test:headed
+
+# Build (minify + test)
+npm run build
+```
+
 ## Contributing
 
 Interested in contributing to Minimal? We'd love your help. Minimal is an open source project, built one contribution at a time by users like you. See [the CONTRIBUTING file](docs/CONTRIBUTING.md) for instructions on how to contribute.
