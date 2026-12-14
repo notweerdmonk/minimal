@@ -118,7 +118,12 @@ kbd {
   vertical-align: middle;
 }
 
+/* Header sidebar nav wrapper: allow vertical scroll when content overflows */
 header {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(90vh - 90px);
   width:270px;
   float:left;
   position:fixed;
@@ -169,11 +174,6 @@ ul.downloads {
   background-color:#f0f0f0;
 }
 
-strong {
-  color:#222;
-  font-weight:700;
-}
-
 .downloads li + li + li {
   border-right:none;
   width:89px;
@@ -185,10 +185,45 @@ strong {
   color:#222;
 }
 
+/* .sidebar-nav should be always used for <ul> inside <header> */
+header ul.sidebar-nav {
+  overflow-y: auto;
+  overflow-x: initial;
+}
+
+header ul.sidebar-nav li {
+  margin: 0.4rem 0;
+}
+
+header ul.sidebar-nav li a {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #0366d6;
+  text-decoration: none;
+  display: block;
+  padding: 0.2rem 0;
+}
+
+header ul.sidebar-nav li a:hover {
+  text-decoration: underline;
+}
+
 section {
   width:500px;
   float:right;
   padding-bottom:50px;
+}
+
+/* Hide the cross-reference augmentation links used to opt-in extra
+   sidebar sections. They are parsed by JavaScript but never shown. */
+section .minimal-sidebar-link {
+  display: none;
+}
+
+strong {
+  color:#222;
+  font-weight:700;
 }
 
 small {
@@ -203,11 +238,25 @@ hr {
 }
 
 footer {
+  position: fixed;
   width:270px;
   float:left;
   position:fixed;
-  bottom:50px;
+  bottom: 20px;
   -webkit-font-smoothing:subpixel-antialiased;
+}
+
+footer p {
+  margin-block-start: 0em;
+  margin-block-end: 0.5em;
+}
+
+@media print, screen and (min-width: 960px) {
+
+  header p:not(.view) {
+    margin-block-start: 0.5em;
+    margin-block-end: 0.5em;
+  }
 }
 
 @media print, screen and (max-width: 960px) {
@@ -224,6 +273,11 @@ footer {
   }
 
   header {
+    display: block;
+    width: auto;
+    float: none;
+    box-sizing: initial;
+    max-height: unset;
     padding-right:320px;
   }
 
@@ -234,14 +288,35 @@ footer {
     margin:0 0 20px;
   }
 
-  header a small {
-    display:inline;
+  header ul.sidebar-nav {
+    overflow-y: initial;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    padding: 0;
   }
 
   header ul {
     position:absolute;
     right:50px;
     top:52px;
+  }
+
+  header ul.sidebar-nav {
+    list-style: none;
+    position: initial;
+  }
+
+  header a small {
+    display:inline;
+  }
+
+  footer {
+    float: none;
+    position: static;
+    width: auto;
+    bottom: 50px;
   }
 }
 
@@ -250,12 +325,22 @@ footer {
     word-wrap:break-word;
   }
 
+  header, section, footer {
+    float: none;
+    position: static;
+    width: auto;
+  }
+
   header {
     padding:0;
   }
 
   header ul, header p.view {
     position:static;
+  }
+
+  footer {
+    bottom: 50px;
   }
 
   pre, code {
@@ -285,107 +370,12 @@ footer {
   }
 }
 
-/* Header sidebar nav wrapper: allow vertical scroll when content overflows */
-header {
-  width: 270px;
-  float: left;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
+@media print, screen and (max-height: 580px) {
+  header {
+    max-height: calc(90vh - 20px);
+  }
 
-header .sidebar-nav-wrapper {
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  overflow-x: initial;
-  gap: 40px;
-}
-
-header .sidebar-nav {
-  overflow-y: auto;
-  flex: 0 1 auto;
-  min-height: 0;
-}
-
-@media print, screen and (max-width: 960px) {
-  header .sidebar-nav-wrapper {
-    overflow-y: initial;
-    overflow-x: auto;
-    flex-direction: row;
-    overflow-x: auto;
+  footer {
+    display: none;
   }
 }
-
-@media print, screen and (max-width: 960px) {
-  .sidebar-nav {
-    overflow-y: initial;
-    overflow-x: auto;
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: row;
-    gap: 1rem;
-    padding: 0 0 10px 0;
-  }
-}
-
-@media print, screen and (max-width: 960px) {
-  header p {
-    padding: 0 320px 0 0;
-  }
-}
-
-@media print, screen and (max-width: 720px) {
-  header p {
-    padding: 0 0 0 0;
-  }
-}
-
-@media print, screen and (max-width: 960px) {
-  header ul.sidebar-nav {
-    list-style: none;
-    position: initial;
-  }
-}
-
-header .sidebar-nav li {
-  margin: 0.4rem 0;
-}
-
-header .sidebar-nav li a {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: #0366d6;
-  text-decoration: none;
-  display: block;
-  padding: 0.2rem 0;
-}
-
-header .sidebar-nav li a:hover {
-  text-decoration: underline;
-}
-
-/* Hide the cross-reference augmentation links used to opt-in extra
-   sidebar sections. They are parsed by JavaScript but never shown. */
-.minimal-sidebar-link {
-  display: none;
-}
-
-/* Footer: do not stick to bottom; flow naturally after content */
-footer {
-  position: static;
-  width: 270px;
-  float: left;
-  clear: both;
-  margin-top: 0;
-}
-
-@media (max-width: 768px) {
-  header, section, footer {
-    float: none;
-    position: static;
-    width: auto;
-  }
-}
-

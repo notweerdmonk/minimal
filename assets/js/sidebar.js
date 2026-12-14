@@ -23,9 +23,8 @@
    *   opt-in that section to the sidebar navigation.
    *
  * Dependencies:
-   *   - Requires <header> element with .sidebar-nav-wrapper
+   *   - Requires <ul class="sidebar-nav"> inside <header>
    *   - Requires <section> element for heading scanning
-   *   - Requires <ul class="sidebar-nav"> inside .sidebar-nav-wrapper
    *
  * License: CC0-1.0 (same as jekyll-theme-minimal)
  */
@@ -66,7 +65,7 @@
   if (!level || heads.length === 0) return;
 
   /* Get reference to the sidebar navigation <ul> element */
-  var ul = document.querySelector('.sidebar-nav-wrapper .sidebar-nav');
+  var ul = document.querySelector('.sidebar-nav');
 
   /* First pass: Build sidebar entries from heading elements
    * Iterate through found headings, assign IDs to those without one,
