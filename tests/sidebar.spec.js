@@ -7,9 +7,14 @@ test.describe('Sidebar Feature', () => {
     await page.goto('http://localhost:4000/');
   });
 
-  test('sidebar nav wrapper exists in header', async ({ page }) => {
-    const sidebarNavWrapper = page.locator('.sidebar-nav-wrapper');
-    await expect(sidebarNavWrapper).toBeVisible();
+  test('sidebar nav ul directly inside <header>', async ({ page }) => {
+    // The sidebar <ul> is a direct child of <header> (no wrapper div)
+    const sidebarNav = page.locator('header > ul.sidebar-nav');
+    await expect(sidebarNav).toBeVisible();
+
+    // The removed .sidebar-nav-wrapper must not exist in the DOM
+    const wrapperCount = await page.locator('.sidebar-nav-wrapper').count();
+    expect(wrapperCount).toBe(0);
   });
 
   test('sidebar nav ul exists', async ({ page }) => {
@@ -49,12 +54,6 @@ test.describe('Sidebar Feature', () => {
     }
   });
 
-  test('sidebar has padding div', async ({ page }) => {
-    const sidebarNavPad = page.locator('.sidebar-nav-pad');
-    await expect(sidebarNavPad).toBeTruthy();
-    await expect(sidebarNavPad).toBeVisible();
-  });
-
   test('minimal-sidebar links are hidden', async ({ page }) => {
     const minimalSidebarLinks = page.locator('a.minimal-sidebar-link');
     const count = await minimalSidebarLinks.count();
@@ -70,11 +69,81 @@ test.describe('Sidebar Feature', () => {
     const header = page.locator('header');
     await expect(header).toHaveCSS('position', 'fixed');
     await expect(header).toHaveCSS('width', '270px');
+    // max-height: calc(90vh - 95px) = 720 - 95 = 625px at 800px viewport
+    await expect(header).toHaveCSS('max-height', '625px');
+  });
+
+  test('responsive behavior at short viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 1200, height: 500 });
+    const header = page.locator('header');
+    // max-height: calc(90vh - 20px) = 450 - 20 = 430px at 500px viewport height
+    await expect(header).toHaveCSS('max-height', '430px');
+    // max-height: 580px media query hides the footer
+    await expect(page.locator('footer')).toBeHidden();
   });
 
   test('responsive behavior at mobile', async ({ page }) => {
     await page.setViewportSize({ width: 700, height: 800 });
     const header = page.locator('header');
     await expect(header).toHaveCSS('position', 'static');
+    // max-height unset at <=960px breakpoint
+    await expect(header).toHaveCSS('max-height', 'none');
+  });
+
+  test('responsive behavior at narrow width', async ({ page }) => {
+    await page.setViewportSize({ width: 400, height: 800 });
+    const header = page.locator('header');
+    // max-width: 960px applies at 400px: header is static
+    await expect(header).toHaveCSS('position', 'static');
+    // max-width: 480px sets body padding: 15px
+    const pad = await page.evaluate(() => getComputedStyle(document.body).paddingLeft);
+    expect(pad).toBe('15px');
+    // max-width: 480px sets .downloads li width: 33% (≈ 1/3 of ul width)
+    const ratios = await page.evaluate(() => {
+      const ul = document.querySelector('header ul.downloads');
+      return Array.from(ul.querySelectorAll('li'))
+        .map(li => li.getBoundingClientRect().width / ul.getBoundingClientRect().width);
+    });
+    expect(ratios.length).toBeGreaterThan(0);
+    for (const ratio of ratios) {
+      expect(Math.abs(ratio - 0.33)).toBeLessThan(0.05);
+    }
+  });
+
+  test('view link present in header', async ({ page }) => {
+    const viewLink = page.locator('header p.view a');
+    await expect(viewLink).toBeVisible();
+    await expect(viewLink).toContainText('View the Project on GitHub');
+  });
+
+  test('downloads list rendered in header', async ({ page }) => {
+    const downloads = page.locator('header ul.downloads');
+    await expect(downloads).toBeVisible();
+    const downloadLinks = downloads.locator('li a');
+    await expect(downloadLinks).toHaveCount(3);
+    await expect(downloadLinks.nth(0)).toHaveText(/Download ZIP File/);
+    await expect(downloadLinks.nth(1)).toHaveText(/Download TAR Ball/);
+    await expect(downloadLinks.nth(2)).toHaveText(/View On GitHub/);
+  });
+
+  test('responsive resize between desktop and mobile', async ({ page }) => {
+    const header = page.locator('header');
+
+    // Desktop
+    await page.setViewportSize({ width: 1200, height: 800 });
+    await expect(header).toHaveCSS('position', 'fixed');
+    await expect(header).toHaveCSS('width', '270px');
+    await expect(header).toHaveCSS('max-height', '625px');
+
+    // Resize to mobile
+    await page.setViewportSize({ width: 700, height: 800 });
+    await expect(header).toHaveCSS('position', 'static');
+    await expect(header).toHaveCSS('max-height', 'none');
+
+    // Resize back to desktop
+    await page.setViewportSize({ width: 1200, height: 800 });
+    await expect(header).toHaveCSS('position', 'fixed');
+    await expect(header).toHaveCSS('width', '270px');
+    await expect(header).toHaveCSS('max-height', '625px');
   });
 });
