@@ -277,7 +277,7 @@ footer p {
     width: auto;
     float: none;
     box-sizing: initial;
-    max-height: unset;
+    max-height: initial;
     padding-right:320px;
   }
 
@@ -370,7 +370,7 @@ footer p {
   }
 }
 
-@media print, screen and (max-height: 580px) {
+@media print, screen and (max-height: 580px) and (min-width: 960px) {
   header {
     max-height: calc(90vh - 20px);
   }
