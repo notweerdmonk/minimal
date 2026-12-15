@@ -2,5 +2,12 @@
 
 set -e
 
-gem install bundler
+case "$1" in
+  -l|--local)
+    shift
+    ;;
+  *)
+    gem install bundler
+    ;;
+esac
 bundle install

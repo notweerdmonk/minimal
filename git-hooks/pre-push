@@ -1,0 +1,59 @@
+#!/bin/sh
+set -e
+
+# Unecessary with the set -e option but remains reserved
+abort() {
+    printf "%s\n" "$*" >&2
+    exit 1
+}
+
+restore_backup() {
+  [ -z "$JEKYLL_SITE_BACKUP_DIR" ] && return 1
+  rm -rf _site
+  mv "$JEKYLL_SITE_BACKUP_DIR" _site || exit 1
+  printf "Backup of _site restored from %s\n" "$JEKYLL_SITE_BACKUP_DIR"
+}
+
+create_backup() {
+  tmpdir="$(mktemp -u -d --suffix ".bak" _site.XXXXXX)"
+  status=$?
+  [ $status -ne 0 ] && {
+    abort "Could not create backup directory! aborting"
+  }
+  JEKYLL_SITE_BACKUP_DIR="$tmpdir"
+  mv _site "$JEKYLL_SITE_BACKUP_DIR"
+  status=$?
+  [ $status -ne 0 ] && {
+    abort "Could not copy _site to $JEKYLL_SITE_BACKUP_DIR"
+  }
+  trap restore_backup EXIT
+}
+
+# Check if _site exists and needs to be backed up
+if [ -d _site ]; then
+  case "$1" in
+    -y|--yes)
+      create_backup
+      ;;
+    *)
+    if [ -r /dev/tty ]; then
+        printf "_site directory already exists. Do you want to create a backup?  [y/N]: "
+        read -r response </dev/tty
+        case $response in
+          y|Y)
+            create_backup
+            ;;
+          *)
+            printf "warning: proceeding will clobber _site directory\n" >&2
+            ;;
+        esac
+    else
+        printf "warning: non-interactive - proceeding will clobber _site directory\n" >&2
+    fi
+      ;;
+  esac
+fi
+
+# Run the CI checks locally before a push (mirrors .github/workflows/ci.yaml).
+script/bootstrap --local
+script/cibuild

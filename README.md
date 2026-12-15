@@ -175,6 +175,14 @@ npm run test:headed
 npm run build
 ```
 
+### Pre-push git hook
+
+The repository ships a pre-push hook at `git-hooks/pre-push` (activated via `git config core.hooksPath git-hooks`). The hook runs the CI steps (`script/bootstrap --local` followed by `script/cibuild`) before a push is sent, so local pushes are validated. To dry-run the hook without pushing:
+
+```bash
+git push --dry-run
+```
+
 ## Contributing
 
 Interested in contributing to Minimal? We'd love your help. Minimal is an open source project, built one contribution at a time by users like you. See [the CONTRIBUTING file](docs/CONTRIBUTING.md) for instructions on how to contribute.
@@ -185,7 +193,7 @@ If you'd like to preview the theme locally (for example, in the process of propo
 
 1. Clone down the theme's repository (`git clone https://github.com/pages-themes/minimal`)
 2. `cd` into the theme's directory
-3. Run `script/bootstrap` to install the necessary dependencies
+3. Run `script/bootstrap` (add `-l|--local` to skip the `gem install bundler` step) to install the necessary dependencies
 4. Run `bundle exec jekyll serve` to start the preview server
 5. Visit [`localhost:4000`](http://localhost:4000) in your browser to preview the theme
 
