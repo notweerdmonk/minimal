@@ -6,6 +6,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     name: script/cibuild
+    env:
+      JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v2
       - uses: ruby/setup-ruby@v1
