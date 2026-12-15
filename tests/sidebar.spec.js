@@ -69,8 +69,8 @@ test.describe('Sidebar Feature', () => {
     const header = page.locator('header');
     await expect(header).toHaveCSS('position', 'fixed');
     await expect(header).toHaveCSS('width', '270px');
-    // max-height: calc(90vh - 95px) = 720 - 95 = 625px at 800px viewport
-    await expect(header).toHaveCSS('max-height', '625px');
+    // max-height: calc(90vh - 90px) = 720 - 90 = 630px at 800px viewport
+    await expect(header).toHaveCSS('max-height', '630px');
   });
 
   test('responsive behavior at short viewport', async ({ page }) => {
@@ -133,7 +133,7 @@ test.describe('Sidebar Feature', () => {
     await page.setViewportSize({ width: 1200, height: 800 });
     await expect(header).toHaveCSS('position', 'fixed');
     await expect(header).toHaveCSS('width', '270px');
-    await expect(header).toHaveCSS('max-height', '625px');
+    await expect(header).toHaveCSS('max-height', '630px');
 
     // Resize to mobile
     await page.setViewportSize({ width: 700, height: 800 });
@@ -144,6 +144,48 @@ test.describe('Sidebar Feature', () => {
     await page.setViewportSize({ width: 1200, height: 800 });
     await expect(header).toHaveCSS('position', 'fixed');
     await expect(header).toHaveCSS('width', '270px');
-    await expect(header).toHaveCSS('max-height', '625px');
+    await expect(header).toHaveCSS('max-height', '630px');
+  });
+
+  test('responsive resize through dimension grid', async ({ page }) => {
+    // Full cross product of viewport dimensions: widths 360..1280 and heights
+    // 280..960, both in 40px steps (24 x 18 = 432 sizes).
+    const widths = [];
+    for (let w = 360; w <= 1280; w += 40) widths.push(w);
+    const heights = [];
+    for (let h = 280; h <= 960; h += 40) heights.push(h);
+
+    const observed = [];
+    for (const height of heights) {
+      for (const width of widths) {
+        await page.setViewportSize({ width, height });
+        const info = await page.evaluate(() => {
+          const header = document.querySelector('header');
+          const footer = document.querySelector('footer');
+          return {
+            maxHeight: getComputedStyle(header).maxHeight,
+            footerHidden: footer ? getComputedStyle(footer).display === 'none' : false,
+          };
+        });
+        observed.push({ width, height, maxHeight: info.maxHeight, footerHidden: info.footerHidden });
+      }
+    }
+
+    // Expected values from the SCSS media rules:
+    // - width >= 960 and height <= 580: max-height calc(90vh - 20px) (= 0.9*height - 20), footer hidden
+    // - width > 960 and height > 580: max-height calc(90vh - 90px) (= 0.9*height - 90), footer visible
+    // - otherwise: max-height none (initial), footer visible
+    for (const { width, height, maxHeight, footerHidden } of observed) {
+      let expectedMaxHeight = 'none';
+      let expectedFooterHidden = false;
+      if (width >= 960 && height <= 580) {
+        expectedMaxHeight = `${Math.round((height * 9 - 200) / 10)}px`;
+        expectedFooterHidden = true;
+      } else if (width > 960 && height > 580) {
+        expectedMaxHeight = `${Math.round((height * 9 - 900) / 10)}px`;
+      }
+      expect(maxHeight).toBe(expectedMaxHeight);
+      expect(footerHidden).toBe(expectedFooterHidden);
+    }
   });
 });
