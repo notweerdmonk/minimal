@@ -4,3 +4,20 @@ description: Minimal is a theme for GitHub Pages.
 show_downloads: true
 google_analytics:
 theme: jekyll-theme-minimal
+exclude:
+  - package.json
+  - package-lock.json
+  - node_modules/
+  - eslint.config.mjs
+  - playwright.config.js
+  - jekyll-theme-minimal.gemspec
+  - jekyll-theme-minimal-*.gem
+  - script/
+  - tests/
+  - git-hooks/
+  - docs/
+  - LICENSE
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
