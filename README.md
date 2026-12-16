@@ -99,14 +99,16 @@ The Minimal theme is intended to make it quick and easy for GitHub Pages users t
 
 ## Sidebar Navigation
 
-The Minimal theme includes an optional sidebar navigation feature that displays page headings in the left header column.
+The Minimal theme includes a sidebar navigation feature that displays page headings in the left header column.
+
+The headings belonging to the set of the highest level of headings in the document are automatically added to the sidebar navigation links columns. Additional section headings can be selected by adding specific Markdown cross-reference syntax inside each heading.
 
 ### Usage
 
-Add links of the form `[minimal-sidebar](#anchor-id)` inside any heading to opt-in that section to the sidebar navigation:
+Adding a `[minimal-sidebar](#anchor-id)` cross-reference and an explicit id with `{#anchor-id}` to any heading will inlcude it in the sidebar navigation link.
 
 ```markdown
-## My Section [minimal-sidebar](#my-section)
+## My Section [minimal-sidebar](#my-section) {#my-section}
 
 Content goes here...
 ```
@@ -114,7 +116,7 @@ Content goes here...
 ### How It Works
 
 1. **Heading Scanning:** The script scans all headings (`h1`–`h6`) within `<section>` content.
-2. **Heading Precedence:** The first heading level that contains elements is used for sidebar links.
+2. **Heading Precedence:** The first heading level that contains elements is used for sidebar links; those headings are automatically added to the sidebar navigation links columns.
 3. **Cross-Reference:** Headings containing `[minimal-sidebar](#anchor-id)` links are added to the sidebar, allowing you to promote specific sections regardless of heading level.
 4. **Automatic IDs:** Headings without an `id` attribute are assigned one based on their text content.
 
