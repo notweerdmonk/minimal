@@ -4,6 +4,9 @@ on:
   release:
     types: [released]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,3 +20,7 @@ jobs:
       - name: Build gem
         run: |
           gem build jekyll-theme-minimal.gemspec
+      - name: Upload gem to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.event.release.tag_name }}" jekyll-theme-minimal-*.gem
