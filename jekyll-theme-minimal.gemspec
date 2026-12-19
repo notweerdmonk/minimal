@@ -6,7 +6,7 @@ Gem::Specification.new do |s|
   s.license       = "CC0-1.0"
   s.authors       = ["Steve Smith", "GitHub, Inc."]
   s.email         = ["opensource+jekyll-theme-minimal@github.com"]
-  s.homepage      = "https://github.com/pages-themes/minimal"
+  s.homepage      = "https://github.com/notweerdmonk/minimal"
   s.summary       = "Minimal is a Jekyll theme for GitHub Pages"
 
   s.files         = `git ls-files -z`.split("\x0").select do |f|
